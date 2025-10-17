@@ -1,0 +1,3 @@
+export enum SEASON_TYPES {
+    REGULAR_SEASON = "REGULAR_SEASON"
+}

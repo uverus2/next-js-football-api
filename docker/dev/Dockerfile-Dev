@@ -1,0 +1,33 @@
+ARG NODE_VERSION=22.13.1
+
+# --- Builder stage ---
+FROM node:${NODE_VERSION}-slim AS builder
+
+WORKDIR /var/www/html
+
+RUN apt-get update && apt-get install -y \
+    bash \
+    curl \
+    nano \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY package.json package-lock.json ./
+
+RUN npm install
+
+COPY . .
+
+# --- Run stage ---
+FROM node:${NODE_VERSION}-slim AS final
+
+WORKDIR /var/www/html
+
+ENV NODE_ENV=development
+
+EXPOSE $PORT
+
+COPY --from=builder /var/www/html .
+
+ENV HOSTNAME="0.0.0.0"
+
+CMD ["npm", "run", "dev"]
