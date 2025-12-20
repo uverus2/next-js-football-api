@@ -4,6 +4,7 @@ import {TableEntryType} from "../../../types/football/generics";
 import {lazy, Suspense, useCallback, useState} from "react";
 import {getStanding} from "@/actions/standing";
 import {SEASON_TYPES} from "../../../enums/SeasonEnums";
+import PrimaryButton from "@/components/PrimaryButton";
 
 interface Props {
     initialTable: TableEntryType[],
@@ -48,13 +49,11 @@ export default function StandingRefresher({initialTable, competitionId}: Props) 
 
     return (
         <>
-            <button
+            <PrimaryButton
+                title='Refresh Standings'
                 onClick={handleRefresh}
-                disabled={isLoading}
-                className="px-5 py-2 bg-white text-cyan-700 rounded font-bold border-2 hover:border-white hover:bg-cyan-700 hover:text-white"
-            >
-                Refresh Standings
-            </button>
+                isLoading={isLoading}
+            />
 
             {/* Adding suspense boundary on the loading/importing of the Table component */}
             <Suspense fallback={<Loading />}>

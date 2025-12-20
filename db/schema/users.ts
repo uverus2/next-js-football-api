@@ -2,12 +2,12 @@ import {pgTable, serial, text, varchar, integer, timestamp, primaryKey, boolean}
 import { relations } from 'drizzle-orm';
 import {AdapterAccountType} from "@auth/core/adapters";
 import postgres, { Sql } from "postgres";
-import {drizzle, DrizzleD1Database} from "drizzle-orm/d1";
+import { drizzle } from 'drizzle-orm/postgres-js';
 
 const connectionString: string = process.env.DATABASE_URL || '';
 const pool: Sql = postgres(connectionString, { max: 1 })
 
-export const db: DrizzleD1Database<Record<string, never>> = drizzle(pool)
+export const db = drizzle(pool)
 
 export const users = pgTable('users', {
     id: serial('id').primaryKey(),
@@ -15,6 +15,7 @@ export const users = pgTable('users', {
     email: text('email').unique(),
     emailVerified: timestamp("emailVerified", { mode: "date" }),
     image: text("image"),
+    password: text("password").notNull(),
 });
 
 export const userRelations = relations(users, ({ many }) => ({

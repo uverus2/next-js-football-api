@@ -2,8 +2,6 @@ import {TableEntryType} from "../../../types/football/generics";
 import TableEntry from "@/components/standing/TableEntry";
 
 export default function Table({table} : { table: TableEntryType[] }) {
-    console.log(table);
-
     const sortByPosition = (teamA: TableEntryType, teamB: TableEntryType): number => {
         if(teamA < teamB) {
             return -1

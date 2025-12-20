@@ -8,10 +8,12 @@
     "start": "next start",
     "lint": "eslint .",
     "generate": "drizzle-kit generate",
-    "migrate": "drizzle-kit migrate"
+    "migrate": "drizzle-kit migrate",
+    "ts": "npx tsc"
   },
   "dependencies": {
     "@auth/drizzle-adapter": "^1.11.0",
+    "bcryptjs": "^3.0.2",
     "dotenv": "^16.5.0",
     "drizzle-orm": "^0.44.6",
     "eslint": "^9.37.0",
@@ -19,7 +21,8 @@
     "next-auth": "^4.24.11",
     "postgres": "^3.4.7",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",

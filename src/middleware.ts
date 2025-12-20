@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import {getToken, JWT} from 'next-auth/jwt'
 
+const PUBLIC_URLS: string[] = ['/login', '/register', '/api/auth'];
+
+function checkPublicUrls(request: NextRequest, urls: string[]) {
+    return urls
+        .filter((url) => request.nextUrl.pathname.startsWith(url))
+        .some((url) => url)
+}
+
 export async function middleware(request: NextRequest) {
     const token: JWT | null = await getToken({ req: request })
 
-    if (request.nextUrl.pathname.startsWith('/api/auth') || 
-        request.nextUrl.pathname.startsWith('/login')) {
+    if (checkPublicUrls(request, PUBLIC_URLS)) {
         return NextResponse.next()
     }
 
