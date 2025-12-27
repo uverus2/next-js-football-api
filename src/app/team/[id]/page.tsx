@@ -1,6 +1,8 @@
 import {getTeam} from "@/actions/team";
 import {Coach, SquadMember, TeamData, TeamResponse} from "../../../../types/football/team";
 import TeamPage from "@/components/team/TeamPage";
+import Loading from "@/components/Loading";
+import {Suspense} from "react";
 
 interface TeamReturnData {
     team: TeamData | null,
@@ -26,7 +28,6 @@ const getTeamData = async (id: number): Promise<TeamReturnData> => {
             squad: []
         }
     }catch(error) {
-        console.error(error);
         return {
             team: null,
             coach: null,
@@ -35,11 +36,23 @@ const getTeamData = async (id: number): Promise<TeamReturnData> => {
     }
 }
 
-export default async function Page({params}: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
+export async function TeamData({id}: {id: string }) {
     const {team, coach, squad} = await getTeamData(Number(id));
 
     return (
         <TeamPage team={team} coach={coach} squad={squad} teamId={id} />
+    )
+}
+
+export default async function Page({params}: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
+
+    return (
+        //Might not be needed here, but it is just for experimenting
+        //Judge if crawlers will need to see the data vs user experience
+        //Shell HTML will be loaded and then data will be suspended after adding the content in.
+        <Suspense fallback={<Loading />}>
+            <TeamData id={id} />
+        </Suspense>
     );
 }

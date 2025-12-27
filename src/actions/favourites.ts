@@ -32,7 +32,6 @@ async function isItFavourite(userId: string, teamId: string): Promise<boolean> {
             )
         );
 
-    console.log(check, check?.value === '1')
     return check?.value === 1;
 }
 

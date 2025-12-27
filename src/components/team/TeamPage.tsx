@@ -102,7 +102,7 @@ export default function TeamPage({team, coach, squad, teamId}: Props) {
         }
     }
 
-        useEffect(() => {
+    useEffect(() => {
             const fetchData: () => Promise<void> = async () => {
                 try {
                     await checkIfTeamIsFavourite()
