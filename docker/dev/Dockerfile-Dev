@@ -1,24 +1,31 @@
-ARG NODE_VERSION=22.13.1
+ARG NODE_VERSION=24.9.0
 
 # --- Builder stage ---
-FROM node:${NODE_VERSION}-slim AS builder
+FROM node:${NODE_VERSION}-alpine AS builder
 
 WORKDIR /var/www/html
 
-RUN apt-get update && apt-get install -y \
+RUN apk add --no-cache \
     bash \
     curl \
     nano \
- && rm -rf /var/lib/apt/lists/*
+    python3 \
+    make \
+    g++
 
 COPY package.json package-lock.json ./
 
-RUN npm install
+#RUN npm config set strict-ssl false && \
+#    npm config set registry http://registry.npmjs.org/
+#ENV NODE_TLS_REJECT_UNAUTHORIZED=0
+#ENV NODE_OPTIONS="--max-old-space-size=4096"
+
+RUN npm install --verbose
 
 COPY . .
 
 # --- Run stage ---
-FROM node:${NODE_VERSION}-slim AS final
+FROM node:${NODE_VERSION}-alpine AS final
 
 WORKDIR /var/www/html
 

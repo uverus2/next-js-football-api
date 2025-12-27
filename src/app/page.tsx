@@ -1,22 +1,18 @@
-'use client'
-
-import { JSX } from "react";
-import {CompetitionProvider} from "@/context/CompetitionContext";
+import {JSX, Suspense} from "react";
 import List from "@/components/competition/List";
-import {useSession} from "next-auth/react";
-import {FavouriteClubs} from "@/components/competition/FavouriteClubs";
+import Loading from "@/components/Loading";
+import {CompetitionDataWrapper} from "@/components/competition/DataWrapper";
 
 export default function Home(): JSX.Element {
-    const { status } = useSession();
-
   return (
       <main>
        <article>
-         { status === 'authenticated' &&  <FavouriteClubs /> }
          <h2 className='text-4xl text-gray-800 text-center'>Select your competition</h2>
-         <CompetitionProvider>
-           <List />
-         </CompetitionProvider>
+         <Suspense fallback={<Loading />}>
+             <CompetitionDataWrapper>
+                 <List />
+             </CompetitionDataWrapper>
+         </Suspense>
        </article>
       </main>
   )

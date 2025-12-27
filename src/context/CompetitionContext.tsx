@@ -16,20 +16,14 @@ export function useCompetition(): CompetitionType[] {
     return context;
 }
 
-export function CompetitionProvider({ children } : {children: ReactNode}) {
-    const [competitions, setCompetitions] = useState<CompetitionType[]>([]);
-
-    useEffect(() => {
-        const fetchCompetitions = async (): Promise<void> => {
-            const response: CompetitionResponse = await getCompetitions();
-
-            if(response.status === 200) {
-                setCompetitions(response?.data?.competitions ?? []);
-            }
-        }
-
-        fetchCompetitions();
-    }, []);
+export function CompetitionProvider({
+    children,
+    initialData = []
+} : {
+    children: ReactNode,
+    initialData: CompetitionType[]
+}) {
+    const [competitions] = useState<CompetitionType[]>(initialData);
 
     return (
         <CompetitionContext.Provider value={competitions}>

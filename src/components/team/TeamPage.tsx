@@ -5,10 +5,11 @@ import Image from "next/image";
 import IntroStats from "@/components/team/IntroStats";
 import CoachCard from "@/components/team/CoachCard";
 import PlayersList from "@/components/team/PlayersList";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {Coach, SquadMember, TeamData} from "../../../types/football/team";
-import {addToFavourites} from "@/actions/favourites";
+import {addToFavourites, isTeamInFavourite, removeFromFavourites} from "@/actions/favourites";
 import {useSession} from "next-auth/react";
+import {ResponseObject} from "../../../types/actions/responseGenerics";
 
 
 enum Position {
@@ -87,10 +88,45 @@ export default function TeamPage({team, coach, squad, teamId}: Props) {
     const {goalkeepers, defenders, midfielders, wingers, forwards} = categoriseSquad(squad);
     const [isLiked, setIsLiked] = useState<boolean>(false);
 
+    const checkIfTeamIsFavourite = async () => {
+        try {
+            const isLikedResponse: ResponseObject<{ liked: boolean }> = await isTeamInFavourite(session?.user?.id ?? '', teamId);
+            if(isLikedResponse?.status === 200) {
+                    if(isLikedResponse.data) {
+                    setIsLiked(isLikedResponse.data.liked)
+                }
+            }
+
+        }catch(error) {
+            setIsLiked(false);
+        }
+    }
+
+        useEffect(() => {
+            const fetchData: () => Promise<void> = async () => {
+                try {
+                    await checkIfTeamIsFavourite()
+                }catch(error) {
+                    console.log(error);
+                }
+            }
+
+            fetchData();
+
+        }, [teamId]);
+
     const likeDislikeClub: () => void = async (): Promise<void> => {
         try{
-            setIsLiked(!isLiked);
-            await addToFavourites(session?.user?.id ?? '', teamId)
+            const isLikedVal: boolean = !isLiked
+            setIsLiked(isLikedVal);
+
+            if(isLikedVal) {
+                await addToFavourites(session?.user?.id ?? '', teamId)
+            }
+
+            if(!isLikedVal) {
+                await removeFromFavourites(session?.user?.id ?? '', teamId)
+            }
         }catch (error){
             console.error(error)
         }

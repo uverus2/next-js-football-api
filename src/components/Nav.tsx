@@ -4,6 +4,7 @@ import PrimaryButton from "@/components/PrimaryButton";
 import React, {useState} from "react";
 import {useSession} from "next-auth/react";
 import { signOut } from "next-auth/react"
+import Link from 'next/link';
 
 export default function Nav() {
     const { data: session } = useSession();
@@ -18,14 +19,17 @@ export default function Nav() {
             await signOut();
         } catch(error) {
             setIsErrorPresent(true);
-            console.error(error);
         }
     }
 
     return (
         <nav className='flex justify-between items-center w-full p-5 mb-10 rounded-lg bg-cyan-700 text-white'>
             <p className='font-bold text-xl'>{name ?? ''}</p>
-            <div>
+            <div className='flex items-center gap-3'>
+                <div className='flex gap-3 font-bold'>
+                    <Link className='hover:underline hover:text-cyan-950' href='/'>Home</Link>
+                    <Link className='hover:underline hover:text-cyan-950' href='/favourite'>Favourites</Link>
+                </div>
                 <PrimaryButton
                     onClick={signOutHandler}
                     classList='w-48'

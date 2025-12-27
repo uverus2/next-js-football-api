@@ -1,15 +1,17 @@
-ARG NODE_VERSION=24.4
+ARG NODE_VERSION=24.9.0
 
 # --- Builder stage ---
-FROM node:${NODE_VERSION}-slim AS builder
+FROM node:${NODE_VERSION}-alpine AS builder
 
 WORKDIR /var/www/html
 
-RUN apt-get update && apt-get install -y \
+RUN apk add --no-cache \
     bash \
     curl \
     nano \
- && rm -rf /var/lib/apt/lists/*
+    python3 \
+    make \
+    g++
 
 COPY --link package.json package-lock.json ./
 
@@ -26,7 +28,7 @@ RUN --mount=type=cache,target=/root/.npm \
     npm prune --production
 
 # --- Run stage ---
-FROM node:${NODE_VERSION}-slim AS final
+FROM node:${NODE_VERSION}-alpine AS final
 
 WORKDIR /var/www/html
 

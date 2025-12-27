@@ -12,7 +12,7 @@ interface fieldsErrorMap {
     password?: string[],
 }
 
-export default function Page({params}: { params: Promise<{ id: string }> }) {
+export default function Page() {
     const [error, setError] = useState<{ message: string, display: boolean }>({ message: '', display: false });
     const [fieldError, setFieldError] = useState<fieldsErrorMap>();
 

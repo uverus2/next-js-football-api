@@ -5,16 +5,11 @@ import {lazy, Suspense, useCallback, useState} from "react";
 import {getStanding} from "@/actions/standing";
 import {SEASON_TYPES} from "../../../enums/SeasonEnums";
 import PrimaryButton from "@/components/PrimaryButton";
+import Loading from "@/components/Loading";
 
 interface Props {
     initialTable: TableEntryType[],
     competitionId: number
-}
-
-const Loading = () => {
-    return (
-        <p>Loading...</p>
-    )
 }
 
 const LazyTable = lazy(() => import('@/components/standing/Table'));
