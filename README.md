@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next Football API
 
-## Getting Started
+A Next.js application for football data with PostgreSQL database.
 
-First, run the development server:
+## Prerequisites
+
+- Docker
+- Docker Compose
+
+## Setup
+
+1. Clone the repository
+2. Create a `.env` file in the root directory with your environment variables
+3. Start the application
+
+## Running with Docker
+
+Start the application and database:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+make start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This will:
+- Build and start the Next.js app (port 3000)
+- Start PostgreSQL database (port 5432)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Access the application at `http://localhost:3000`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Database Setup (Drizzle)
 
-## Learn More
+The database migrations are located in `db/migrations/`. When you start the application with Docker, the database will be available, but you may need to run migrations:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run migrate
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To generate new migrations after schema changes:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run generate
+```
 
-## Deploy on Vercel
+## Stopping the Application
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Stop containers:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+make down
+```
+
+Stop containers and remove volumes (clears database):
+
+```bash
+make down-with-volumes
+```
+
+## Development Without Docker
+
+If you prefer running without Docker:
+
+```bash
+npm install
+npm run dev
+```
+
+Make sure to update `DATABASE_URL` in your `.env` file to point to your local PostgreSQL instance.

@@ -36,7 +36,7 @@ const getTeamData = async (id: number): Promise<TeamReturnData> => {
     }
 }
 
-export async function TeamData({id}: {id: string }) {
+export async function TeamDataDisplay({id}: {id: string }) {
     const {team, coach, squad} = await getTeamData(Number(id));
 
     return (
@@ -52,7 +52,7 @@ export default async function Page({params}: { params: Promise<{ id: string }> }
         //Judge if crawlers will need to see the data vs user experience
         //Shell HTML will be loaded and then data will be suspended after adding the content in.
         <Suspense fallback={<Loading />}>
-            <TeamData id={id} />
+            <TeamDataDisplay id={id} />
         </Suspense>
     );
 }
