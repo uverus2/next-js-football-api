@@ -1,6 +1,9 @@
 # Next Football API
 
-A Next.js application for football data with PostgreSQL database.
+Just a random project to practice NextJS App Router with a PostgreSQL database using Drizzle ORM.
+
+A Next.js application for football data with PostgreSQL database. A simple docker setup is provided for easy local development.
+There is a Dockefile for deployment but no deployment scripts are included.
 
 ## Prerequisites
 
@@ -10,8 +13,29 @@ A Next.js application for football data with PostgreSQL database.
 ## Setup
 
 1. Clone the repository
-2. Create a `.env` file in the root directory with your environment variables
+2. Create a `.env` file in the root directory with your environment variables (see below)
 3. Start the application
+
+### Environment Variables
+
+Create a `.env` file in the root directory with the following variables:
+
+```env
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/football
+NEXTAUTH_SECRET=your-secret-here
+NEXTAUTH_URL=http://localhost:3000
+```
+
+#### Generating NEXTAUTH_SECRET
+
+The `NEXTAUTH_SECRET` is used to encrypt tokens and email verification hashes. Generate a secure random string by doing:
+
+**Using OpenSSL (recommended):**
+```bash
+openssl rand -base64 32
+```
+
+Copy the generated string and add it to your `.env` file as the value for `NEXTAUTH_SECRET`.
 
 ## Running with Docker
 

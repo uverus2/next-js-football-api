@@ -36,7 +36,7 @@ const getTeamData = async (id: number): Promise<TeamReturnData> => {
     }
 }
 
-export async function TeamDataDisplay({id}: {id: string }) {
+export async function TeamDataDisplay({ id } : {id: string }) {
     const {team, coach, squad} = await getTeamData(Number(id));
 
     return (
